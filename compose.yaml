@@ -1,0 +1,12 @@
+services:
+  garden:
+    build: .
+    ports:
+      - '127.0.0.1:8000:8000'
+    volumes:
+      - ./data:/data
+    environment:
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+    restart: unless-stopped
